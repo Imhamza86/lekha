@@ -1,73 +1,58 @@
-# Lekha — Voice-first bookkeeping for Indian small businesses
+# Lekha — Your business, in your language.
 
-Lekha is a mobile-first hackathon prototype for recording sales, expenses, customer credit (udhaar) and repayments through speech or text. It is designed around a simple promise: **business, understood.**
+A mobile-first, voice-first bookkeeping prototype for Indian neighbourhood businesses. Record sales, expenses, customer credit (udhaar) and repayments, then review the numbers in one place.
+
+## Try it
+- GitHub Pages: https://imhamza86.github.io/lekha/
+- Repository: https://github.com/Imhamza86/lekha
 
 ## Run locally
-
 Requires Node.js 18+.
-
 ```bash
 node server.js
 ```
-
-Open http://localhost:3000
+Open http://localhost:3000.
 
 ## Run parser tests
-
 ```bash
 node --test tests/parser.test.js
 ```
 
-## Run with Docker
-
-Requires Docker and Docker Compose.
-
+## Docker
 ```bash
 docker compose up --build
 ```
+Open http://localhost:3000. Docker is supplied but must be built and tested in your target environment before claiming a verified container deployment.
 
-Open http://localhost:3000.
+## Current prototype flows
+- Overview with today's sales, expenses, outstanding customer credit and entries
+- Voice input where the browser supports Web Speech Recognition; typed entry always available
+- Hindi / Marathi / Indian English recognition language selection
+- Review-before-save transaction flow
+- Sales, expenses, udhaar given and repayments
+- Customer records with balances linked to customer IDs
+- Search, filter, edit and delete ledger entries
+- Period-based report and sales/expense chart
+- Basic deterministic Ask Lekha answers from the local ledger
+- CSV export, JSON backup/restore, demo data and clear-data controls
 
-## Product walkthrough
+## Libraries and implementation choices
+- Lucide icons for consistent interface iconography
+- Chart.js for the reports chart
+- Google Fonts (DM Sans, Manrope, Noto Sans Devanagari) with system fallbacks
+- CSS interaction patterns informed by Uiverse / Transitions-style micro-interactions
+- Vanilla HTML, CSS and JavaScript so the app can be served directly by GitHub Pages without a build step or secrets
 
-- **Overview:** daily sales, expenses, outstanding udhaar and transaction count.
-- **Voice + text entry:** browser speech recognition where supported, with text fallback.
-- **Review before saving:** edit type, amount, description, date and payment method before confirming.
-- **Transactions:** search, filter, edit, delete and export ledger entries to CSV.
-- **Customers & udhaar:** balances grouped by the description/name on credit and repayment entries; consistent spelling matters.
-- **Reports:** period-based totals and simple visual comparisons from recorded entries.
-- **Ask your books:** quick rule-based answers about recorded sales, expenses, udhaar and transaction count.
-- **Settings & data:** language selection, JSON backup/restore, sample demo data and clear-data control.
-
-## Demo phrases
-
-- `आज 500 रुपये की बिक्री हुई`
-- `आज 200 रुपये खर्च हुए`
-- `Ramesh ko 300 rupaye udhaar diye`
-- `Ramesh ne 200 rupaye udhaar wapas diye`
-
-If a phrase is unclear, Lekha asks for a clearer description rather than silently saving a transaction. Always inspect the review form before confirming.
-
-## Technical approach
-
-- Single-page frontend built with semantic HTML, CSS and vanilla JavaScript.
-- No frontend framework, API key or paid runtime dependency.
-- Browser Web Speech API for speech input where available.
-- Browser localStorage for local prototype data.
-- Node's built-in HTTP server for local serving.
-- Node's built-in test runner for parser tests.
-- GitHub Pages deployment workflow is included.
+21st.dev, BoardUI and Beautiful UI provide component patterns that commonly assume a React/Tailwind build setup. Their ideas informed component/layout decisions; this standalone release does not bundle their React components. Spline and Unicorn Studio are intentionally not loaded: a bookkeeping workflow benefits more from speed, clarity and accessibility than decorative 3D effects.
 
 ## Important limitations
-
 - This is a hackathon prototype, not production accounting software.
-- Ledger data stays in the current browser's local storage. It does not sync across devices and may be lost if browser data is cleared; export backups.
-- Speech recognition availability and language quality depend on the browser, device and its speech service. Typed entry is the fallback.
-- Phrase interpretation is deterministic and limited to common demo patterns; it is not a general-purpose AI assistant.
-- Customer balances are grouped by matching description/name text, not a fully managed customer-account system.
-- Reports are simple recorded totals, not formal profit, tax or compliance statements.
-- Docker is provided but should be independently built and tested in the target environment before claiming a verified container deployment.
+- Data is stored in the current browser's localStorage; it does not sync across devices or browsers.
+- Browser speech support and transcription quality vary. Some browsers may not support speech recognition; typed entry is the fallback.
+- Phrase parsing is deterministic and limited to common patterns. Always inspect the review form before confirming.
+- Ask Lekha uses simple keyword-based calculations, not a general-purpose AI model.
+- Reports are basic recorded totals, not formal profit, tax or compliance statements.
+- There is no backend, login, bank integration or cloud sync.
 
 ## Privacy
-
-There is no Lekha backend, login, bank connection or cloud sync in this prototype. Browser speech recognition may be processed by the browser provider according to its service and settings.
+The prototype stores ledger records locally in this browser. Browser speech recognition may be processed by the browser's speech provider under its own service and privacy settings. Export a JSON backup before clearing browser data or changing devices.
