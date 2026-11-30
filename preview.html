@@ -5,8 +5,8 @@
 <title>Lekha — Your business, in your language.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"><\/script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"><\/script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
 :root{--paper:#f4f2eb;--surface:#fffefa;--ink:#202923;--muted:#788078;--line:#e7e6dc;--green:#245b45;--green2:#e3eee2;--orange:#d76a45;--orange2:#f8e7de;--gold:#a57b36;--gold2:#f4ecd9;--blue:#547a91;--blue2:#e6eff2}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 'DM Sans','Noto Sans Devanagari',sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9ebc9f;outline-offset:2px}svg{width:18px;height:18px;stroke-width:1.8}
@@ -90,4 +90,4 @@ function bind(){document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()
 function init(){load();let d=new Date(),h=d.getHours();$('today').textContent=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});$('greeting').textContent=h<12?'A good morning for your shop.':h<17?'Your day, neatly accounted for.':'Let’s close the day with clarity.';bind();speech();renderAll();renderReports();icons()}
 init();
 })();
-<\/script></body></html>
+</script></body></html>
