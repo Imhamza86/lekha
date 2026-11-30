@@ -1,6 +1,6 @@
-# Lekha — Voice-first bookkeeping prototype
+# Lekha — Voice-first bookkeeping for Indian small businesses
 
-Lekha is a mobile-first prototype for small Indian businesses. It helps a shopkeeper record sales, expenses, customer credit (udhaar), and repayments using speech or text, then review and confirm each entry before it is saved.
+Lekha is a mobile-first hackathon prototype for recording sales, expenses, customer credit (udhaar) and repayments through speech or text. It is designed around a simple promise: **business, understood.**
 
 ## Run locally
 
@@ -14,13 +14,9 @@ Open http://localhost:3000
 
 ## Run parser tests
 
-Requires Node.js 18+.
-
 ```bash
 node --test tests/parser.test.js
 ```
-
-The tests cover amount parsing, shorthand amounts, common Hindi/Hinglish intents, and conservative rejection of unclear input.
 
 ## Run with Docker
 
@@ -30,30 +26,18 @@ Requires Docker and Docker Compose.
 docker compose up --build
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000.
 
-No API keys, paid services, or `.env` file are required. `.env.example` is included for clarity.
+## Product walkthrough
 
-## Features in this prototype
-
-- Mobile-first dashboard with today's sales, expenses, udhaar, and entry count.
-- Speech input using the browser's Web Speech API where supported.
-- Hindi, Marathi, and English speech-recognition language options (actual availability depends on browser/device).
-- Text input fallback if speech recognition is unsupported or microphone permission is denied.
-- Lightweight intent/amount parser for common demo phrases.
-- Review-and-confirm step before saving a transaction.
-- Local-device ledger using browser localStorage.
-- Simple questions about today's totals and net udhaar.
-- CSV export and delete action.
-
-## Important limitations
-
-- This is a prototype, not production accounting software.
-- Browser speech recognition support and language quality vary by browser, device, and network.
-- The phrase parser is intentionally small and rule-based; it is not a general language model.
-- Data is stored only in the current browser on the current device. Clearing browser data can remove it.
-- The udhaar figure is a simple net total and is not yet a customer-wise ledger.
-- Do not use this prototype as the only record of real business finances.
+- **Overview:** daily sales, expenses, outstanding udhaar and transaction count.
+- **Voice + text entry:** browser speech recognition where supported, with text fallback.
+- **Review before saving:** edit type, amount, description, date and payment method before confirming.
+- **Transactions:** search, filter, edit, delete and export ledger entries to CSV.
+- **Customers & udhaar:** balances grouped by the description/name on credit and repayment entries; consistent spelling matters.
+- **Reports:** period-based totals and simple visual comparisons from recorded entries.
+- **Ask your books:** quick rule-based answers about recorded sales, expenses, udhaar and transaction count.
+- **Settings & data:** language selection, JSON backup/restore, sample demo data and clear-data control.
 
 ## Demo phrases
 
@@ -62,16 +46,28 @@ No API keys, paid services, or `.env` file are required. `.env.example` is inclu
 - `Ramesh ko 300 rupaye udhaar diye`
 - `Ramesh ne 200 rupaye udhaar wapas diye`
 
-If a phrase is not parsed correctly, type a clearer version or adjust the fields in the review dialog before confirming.
+If a phrase is unclear, Lekha asks for a clearer description rather than silently saving a transaction. Always inspect the review form before confirming.
 
-## Project structure
+## Technical approach
 
-- `index.html` — complete frontend, styling, and prototype logic.
-- `server.js` — tiny Node static server.
-- `parser.js` — shared transaction parser used by the app.
-- `tests/parser.test.js` — automated parser tests using Node’s built-in test runner.
-- `Dockerfile` and `docker-compose.yml` — reproducible container setup.
+- Single-page frontend built with semantic HTML, CSS and vanilla JavaScript.
+- No frontend framework, API key or paid runtime dependency.
+- Browser Web Speech API for speech input where available.
+- Browser localStorage for local prototype data.
+- Node's built-in HTTP server for local serving.
+- Node's built-in test runner for parser tests.
+- GitHub Pages deployment workflow is included.
+
+## Important limitations
+
+- This is a hackathon prototype, not production accounting software.
+- Ledger data stays in the current browser's local storage. It does not sync across devices and may be lost if browser data is cleared; export backups.
+- Speech recognition availability and language quality depend on the browser, device and its speech service. Typed entry is the fallback.
+- Phrase interpretation is deterministic and limited to common demo patterns; it is not a general-purpose AI assistant.
+- Customer balances are grouped by matching description/name text, not a fully managed customer-account system.
+- Reports are simple recorded totals, not formal profit, tax or compliance statements.
+- Docker is provided but should be independently built and tested in the target environment before claiming a verified container deployment.
 
 ## Privacy
 
-No data is sent to a Lekha backend. Ledger entries stay in the browser's local storage. Browser speech recognition may be processed by the browser vendor's speech service depending on device/browser settings.
+There is no Lekha backend, login, bank connection or cloud sync in this prototype. Browser speech recognition may be processed by the browser provider according to its service and settings.
