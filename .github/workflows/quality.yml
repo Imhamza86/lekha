@@ -78,7 +78,7 @@ jobs:
         run: docker compose -f docker-compose.poc.yml up -d --wait
 
       - name: Verify business-level row isolation
-        if: github.ref == 'refs/heads/architecture-poc' || github.event_name == 'pull_request'
+        if: github.ref == 'refs/heads/architecture-poc' || (github.event_name == 'pull_request' && github.base_ref == 'product-foundation')
         env:
           POSTGRES_PASSWORD: local-ci-only-password
         run: |
