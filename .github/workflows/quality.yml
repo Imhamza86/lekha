@@ -1,0 +1,53 @@
+name: Lekha quality checks
+
+on:
+  push:
+    branches: ["product-foundation"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Source and parser verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: false
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          node --check parser.js
+          node -e "const fs=require('node:fs'); const html=fs.readFileSync('index.html','utf8'); const scripts=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1]).filter(s=>s.trim()); if(!scripts.length) throw new Error('No inline application script found'); new Function(scripts.at(-1)); console.log('Inline application script syntax: OK');"
+
+      - name: Run parser unit tests
+        run: node --test tests/parser.test.js
+
+      - name: Build Docker image
+        run: docker build --pull -t lekha-ci .
+
+      - name: Smoke-test container HTTP response
+        run: |
+          docker run -d --rm --name lekha-ci -p 127.0.0.1:3000:3000 lekha-ci
+          trap 'docker stop lekha-ci >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:3000/ -o /tmp/lekha.html; then break; fi
+            sleep 1
+          done
+          grep -q 'Lekha — Your business, in your language.' /tmp/lekha.html
+          curl --fail --silent http://127.0.0.1:3000/ >/dev/null
+          echo "Container HTTP smoke test: OK"
