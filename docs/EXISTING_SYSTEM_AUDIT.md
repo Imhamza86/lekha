@@ -303,3 +303,20 @@ This addendum records a second inspection against the repository files and GitHu
 | Security penetration test | Not run | Requires a dedicated test environment and scope |
 
 **Audit status:** Source-level review completed; runtime verification remains open. Do not mark M0 fully complete until the execution checks are run and recorded.
+
+
+### 10.5 Additional transaction-persistence defect
+
+A further source trace found a user-visible correctness defect in the current prototype:
+
+- `persist()` returns `false` if the localStorage write fails.
+- `saveEntry()` does not check that return value before showing “Transaction updated” / “Saved to your ledger”, closing the modal and clearing the phrase.
+- The in-memory arrays may still contain the unpersisted mutation.
+- Related mutation flows such as customer creation/rename, deletion and demo-data loading also need review for ignored persistence failures.
+
+This means the current prototype can report a transaction as saved even when the browser did not persist it. This is a P1 correctness issue for the prototype and a hard blocker for any real-money production use.
+
+**Tracked:** https://github.com/Imhamza86/lekha/issues/1
+
+Required fix: make success contingent on confirmed persistence, preserve the draft on failure, roll back in-memory state when local persistence fails, and test storage exceptions through an injectable storage adapter. Do not confuse this prototype fix with the later server/database persistence architecture.
+
