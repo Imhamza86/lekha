@@ -12,7 +12,7 @@ This folder contains the working product and engineering documentation for Lekha
 | [Architecture Decision Register](ARCHITECTURE_DECISIONS.md) | Architecture principles and decisions awaiting evidence | Stack decisions open |
 | [User Journeys](USER_JOURNEYS.md) | End-to-end merchant workflows | Proposed; validate with merchants |
 | [Product UX and Design Specification](PRODUCT_DESIGN_SPECIFICATION.md) | Navigation, screen inventory, interactions, responsive and accessibility rules | Proposed design foundation |
-| [Quality Verification Plan](QUALITY_VERIFICATION_PLAN.md) | Test strategy, evidence and release gates | Baseline |
+| [Quality Verification Plan](QUALITY_VERIFICATION_PLAN.md) | Test strategy, evidence and release gates | Baseline |\n| [Technology Stack Evaluation](TECH_STACK_EVALUATION.md) | Framework, database, hosting, provider and cost evaluation | Recommendation proposed; budget/hosting approval pending |\n| [ADR-0001 — Modular Monolith](adr/0001-modular-monolith-and-platform.md) | Proposed web-first modular-monolith direction | Proposed; validation gate pending |
 
 ## Current working decisions
 
