@@ -1,0 +1,43 @@
+name: Architecture proof of concept
+
+on:
+  push:
+    branches: ["architecture-poc"]
+    paths:
+      - "poc/database/**"
+      - "docker-compose.poc.yml"
+      - ".github/workflows/architecture-poc.yml"
+  pull_request:
+    branches: ["product-foundation"]
+    paths:
+      - "poc/database/**"
+      - "docker-compose.poc.yml"
+      - ".github/workflows/architecture-poc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: architecture-poc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tenant-isolation:
+    name: PostgreSQL tenant isolation
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: local-ci-only-password
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Start disposable PostgreSQL
+        run: docker compose -f docker-compose.poc.yml up -d --wait
+      - name: Run tenant isolation assertions
+        run: |
+          docker compose -f docker-compose.poc.yml exec -T db \
+            psql -v ON_ERROR_STOP=1 -U postgres -d lekha_poc \
+            < poc/database/tests/tenant_isolation.sql
+      - name: Stop and remove disposable database
+        if: always()
+        run: docker compose -f docker-compose.poc.yml down -v
