@@ -245,3 +245,61 @@ The audit milestone is complete when:
 **Document owner:** Lekha project  
 **Next document:** Product Requirements Document  
 **Change policy:** Update this audit when the baseline implementation changes materially.
+
+
+## 10. Second-pass verification addendum (2026-12-01)
+
+This addendum records a second inspection against the repository files and GitHub metadata. It supersedes any ambiguous wording in the preliminary sections above.
+
+### 10.1 Exact source facts confirmed
+
+- The audited main commit is `17d28e25fbf6cd837f277fee200cf2256eccebb5`.
+- `index.html` and `preview.html` have the same blob SHA at the audited main commit (`08211005a29d44d6d5ffa5f8ff4b504f93833a25)); they are byte-identical at that ref.
+- The main app contains six page sections: Overview, Ledger, Customers, Reports, Ask Lekha and Settings.
+- The main application script defines its own inline `parse()` function. The separate `parser.js` is imported by `tests/parser.test.js`, but not by `index.html`. Therefore, the ten parser tests do not test the actual UI parser.
+- The main app stores the main data object under `lekha_data_v3` (including entries, customers and selected language), with legacy fallback keys; theme is stored separately under `lekha_theme`. This is more precise than describing the whole storage design simply as a single key.
+- The app loads Lucide from `unpkg.com/lucide@latest`, which is not version-pinned. Chart.js is loaded as version 4.4.7 from jsDelivr. Google Fonts are also external.
+- `server.js` is a small static-file server. It does not implement a business API. It serves files from its application directory and falls back to `index.html` for paths that do not resolve to a file.
+- The Docker image copies `tests/` and `parser.js` into the same application directory served by the static server. The server has no explicit allowlist of public files. This means files in the image directory may be retrievable over HTTP if their paths are known. The current image does not copy the repository's `.env.example`, but this static-server design must be replaced or constrained before production.
+- `docker-compose.yml` exposes port 3000 and sets `PORT=3000`. The Dockerfile uses Node 22 Alpine. README's local Node 18+ requirement is a separate local-runtime statement.
+- The Pages workflow uploads the repository root. A successful workflow run proves the workflow completed; it does not by itself prove that the expected public URL is reachable from every client.
+
+### 10.2 Corrections to interpretation
+
+1. **Test coverage:** “10 tests” means ten test cases in `tests/parser.test.js`, not ten tests of the full product.
+2. **Parser correctness:** The tested parser and UI parser are different implementations. Their outputs can diverge. Consolidation is required before relying on the test suite as transaction-entry assurance.
+3. **Static server exposure:** The current server should be treated as a development/demo server only. Its broad static directory serving is not an acceptable production access-control boundary.
+4. **Financial data:** The prototype uses JavaScript numbers for amounts and does not provide a server-side financial ledger. Exact paise/decimal storage and server-side atomicity are target requirements, not current capabilities.
+5. **Customer balances:** Balances are derived in the browser by summing credit and payment entries associated with customer IDs, with a legacy name-based fallback. This is useful prototype logic but is not a substitute for server-enforced data integrity.
+6. **Reports:** The current date-range helper calculates a rolling number-of-days window from the current local date. It is not a calendar-month or accounting-period engine.
+7. **AI:** Ask Lekha is a small deterministic keyword matcher. The presence of an assistant screen does not mean an LLM integration exists.
+8. **Deployment:** The repository's successful Pages action and the user's reported 404 are distinct facts. Public availability remains unverified; do not advertise GitHub Pages as working until checked from a clean external session.
+
+### 10.3 Additional risks
+
+| ID | Priority | Finding | Required treatment |
+|---|---|---|---|
+| AUD-021 | P0 | Static server has no public-file allowlist and serves the app directory | Do not use this server as a production backend; serve only explicit public assets or replace it |
+| AUD-022 | P1 | Lucide uses an unpinned `@latest` CDN URL | Pin a reviewed version or bundle the dependency |
+| AUD-023 | P1 | Inline UI parser and tested parser are separate implementations | Consolidate and add tests against the exact parser used by the app |
+| AUD-024 | P1 | Main app has compressed/minified-style long lines and all concerns in one HTML file | Modularise source before the next large feature expansion |
+| AUD-025 | P1 | Rolling-day report filter can be mistaken for calendar-month reporting | Specify date/timezone semantics and label periods precisely |
+| AUD-026 | P2 | Prototype stores monetary amounts as JavaScript numbers | Use integer paise or a precise decimal representation in the rebuilt domain model |
+| AUD-027 | P2 | Demo action appends sample records to existing data after confirmation | Make demo workspace clearly isolated/resettable and never mix samples with real business records by default |
+| AUD-028 | P2 | No explicit method allowlist, route policy or production security boundary in the static server | Define HTTP behaviour and security controls for the production API |
+
+### 10.4 Verification status
+
+| Check | Status | Evidence |
+|---|---|---|
+| Repository source inspection | Completed | Main source and supporting files fetched from the audited ref |
+| Parser test source inspection | Completed | Ten test cases found in `tests/parser.test.js` |
+| Parser tests executed in this environment | Not run | GitHub file access does not execute repository code |
+| Inline application runtime tested | Not run | Requires a browser/runtime test |
+| Docker build executed | Not run | No container build was executed during this source audit |
+| Docker HTTP smoke test | Not run | Requires building and running the image |
+| GitHub Pages workflow metadata | Completed | Latest known run 46468507863 completed successfully |
+| Public Pages URL reachability | Not verified | User previously reported 404; action success is not proof of reachability |
+| Security penetration test | Not run | Requires a dedicated test environment and scope |
+
+**Audit status:** Source-level review completed; runtime verification remains open. Do not mark M0 fully complete until the execution checks are run and recorded.
