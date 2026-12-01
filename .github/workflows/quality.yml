@@ -2,7 +2,7 @@ name: Lekha quality checks
 
 on:
   push:
-    branches: ["product-foundation", "architecture-poc-v2"]
+    branches: ["product-foundation", "architecture-poc-v2", "lekha-experience-redesign"]
     paths:
       - "index.html"
       - "parser.js"
@@ -14,7 +14,7 @@ on:
       - "poc/database/**"
       - "docker-compose.poc.yml"
   pull_request:
-    branches: ["main", "product-foundation"]
+    branches: ["main", "product-foundation", "architecture-poc-v2"]
     paths:
       - "index.html"
       - "parser.js"
@@ -72,7 +72,7 @@ jobs:
           echo "Container HTTP smoke test: OK"
 
       - name: Start disposable PostgreSQL proof of concept
-        if: github.ref == 'refs/heads/architecture-poc-v2' || (github.event_name == 'pull_request' && github.base_ref == 'product-foundation')
+        if: github.ref == 'refs/heads/architecture-poc-v2' || (github.event_name == 'pull_request' && (github.base_ref == 'product-foundation' || github.base_ref == 'architecture-poc-v2'))
         env:
           POSTGRES_PASSWORD: local-ci-only-password
         run: docker compose -f docker-compose.poc.yml up -d --wait
