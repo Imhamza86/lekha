@@ -2,6 +2,11 @@
 
 A mobile-first, voice-first bookkeeping prototype for Indian neighbourhood businesses. Record sales, expenses, customer credit (udhaar) and repayments, then review the numbers in one place.
 
+## Project room
+
+- Development room (visual progress, milestones, quality status): https://raw.githack.com/Imhamza86/lekha/architecture-poc-v2/progress/index.html
+- Current web prototype: https://raw.githack.com/Imhamza86/lekha/product-foundation/preview.html
+
 ## Try it
 - GitHub Pages: https://imhamza86.github.io/lekha/
 - Repository: https://github.com/Imhamza86/lekha
