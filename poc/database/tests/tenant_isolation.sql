@@ -51,7 +51,7 @@ ROLLBACK;
 -- Verify the second tenant is isolated in the opposite direction too.
 BEGIN;
 SELECT set_config('app.user_id', '20000000-0000-4000-8000-000000000002', true);
-DO $
+DO $body$
 DECLARE visible_businesses INTEGER;
 DECLARE visible_customers INTEGER;
 BEGIN
@@ -67,7 +67,7 @@ BEGIN
     RAISE EXCEPTION 'FAIL: user B can read user A customer';
   END IF;
 END
-$;
+$body$;
 ROLLBACK;
 
 BEGIN;
