@@ -87,7 +87,7 @@ jobs:
             < poc/database/tests/tenant_isolation.sql
 
       - name: Remove disposable PostgreSQL database
-        if: always() && (github.ref == 'refs/heads/architecture-poc' || github.event_name == 'pull_request')
+        if: always() && (github.ref == 'refs/heads/architecture-poc' || (github.event_name == 'pull_request' && github.base_ref == 'product-foundation'))
         env:
           POSTGRES_PASSWORD: local-ci-only-password
         run: docker compose -f docker-compose.poc.yml down -v
