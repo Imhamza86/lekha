@@ -2,7 +2,7 @@ name: Lekha quality checks
 
 on:
   push:
-    branches: ["product-foundation"]
+    branches: ["product-foundation", "architecture-poc"]
     paths:
       - "index.html"
       - "parser.js"
@@ -11,8 +11,10 @@ on:
       - "Dockerfile"
       - "docker-compose.yml"
       - ".github/workflows/quality.yml"
+      - "poc/database/**"
+      - "docker-compose.poc.yml"
   pull_request:
-    branches: ["main"]
+    branches: ["main", "product-foundation"]
     paths:
       - "index.html"
       - "parser.js"
@@ -21,6 +23,8 @@ on:
       - "Dockerfile"
       - "docker-compose.yml"
       - ".github/workflows/quality.yml"
+      - "poc/database/**"
+      - "docker-compose.poc.yml"
   workflow_dispatch:
 
 permissions:
@@ -66,3 +70,20 @@ jobs:
           grep -q 'Lekha — Your business, in your language.' /tmp/lekha.html
           curl --fail --silent http://127.0.0.1:3000/ >/dev/null
           echo "Container HTTP smoke test: OK"
+
+      - name: Start disposable PostgreSQL proof of concept
+        if: github.ref == 'refs/heads/architecture-poc' || (github.event_name == 'pull_request' && github.base_ref == 'product-foundation')
+        env:
+          POSTGRES_PASSWORD: local-ci-only-password
+        run: docker compose -f docker-compose.poc.yml up -d --wait
+
+      - name: Verify business-level row isolation
+        if: github.ref == 'refs/heads/architecture-poc' || github.event_name == 'pull_request'
+        run: |
+          docker compose -f docker-compose.poc.yml exec -T db \
+            psql -v ON_ERROR_STOP=1 -U postgres -d lekha_poc \
+            < poc/database/tests/tenant_isolation.sql
+
+      - name: Remove disposable PostgreSQL database
+        if: always() && (github.ref == 'refs/heads/architecture-poc' || github.event_name == 'pull_request')
+        run: docker compose -f docker-compose.poc.yml down -v
