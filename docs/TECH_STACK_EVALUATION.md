@@ -257,3 +257,18 @@ Before committing to the stack:
 ---
 **Recommendation owner:** Lekha project  
 **Review trigger:** Before M2 engineering foundation begins.
+
+
+## Free-first operating policy (approved)
+
+**Initial operating budget: ₹0/month.** The project is student-led and pre-revenue. Do not require paid subscriptions, paid APIs, paid hosting tiers or a credit card to complete local development and the initial portfolio/demo milestones.
+
+- Prefer open-source tools, local development, free GitHub features and free service tiers where their current terms permit the intended use.
+- Keep the architecture provider-independent so that a paid provider can be introduced later without rewriting core business logic.
+- Treat free-tier quotas, sleep/pausing, storage limits, backup limitations, rate limits and commercial-use restrictions as engineering constraints; document them rather than assuming free means production-grade.
+- Use synthetic/demo data during free-tier development and early demonstrations. Do not invite real merchants to store sensitive financial or customer data until authentication, tenant isolation, backups, recovery, privacy and operational support are ready.
+- No paid service may be activated without an explicit budget decision by the project owner.
+- Re-evaluate cost only when there is a concrete trigger: validated merchant demand, a required reliability/security capability unavailable on free tiers, sustained usage approaching limits, or revenue/funding to support operations.
+- Before any upgrade, compare at least one free/open-source alternative, estimate monthly and usage-based costs, identify cancellation/export paths, and obtain approval.
+
+The ₹0 target is an operating constraint for the current phase, not a promise that a production service with real users can remain free indefinitely.
