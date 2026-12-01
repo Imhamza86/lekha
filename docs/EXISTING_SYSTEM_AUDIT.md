@@ -294,10 +294,10 @@ This addendum records a second inspection against the repository files and GitHu
 |---|---|---|
 | Repository source inspection | Completed | Main source and supporting files fetched from the audited ref |
 | Parser test source inspection | Completed | Ten test cases found in `tests/parser.test.js` |
-| Parser tests executed in this environment | Not run | GitHub file access does not execute repository code |
-| Inline application runtime tested | Not run | Requires a browser/runtime test |
-| Docker build executed | Not run | No container build was executed during this source audit |
-| Docker HTTP smoke test | Not run | Requires building and running the image |
+| Parser tests executed in GitHub Actions | Passed | Run 46658331541; 10 test cases passed on the audited source snapshot |
+| Inline application script syntax checked | Passed | CI run 46658331541; extracted inline script parsed successfully (not a browser interaction test) |
+| Docker image build | Passed | CI run 46658331541 built the Node 22 Alpine image successfully |
+| Docker HTTP smoke test | Passed | CI run 46658331541 started the container and verified the app title over HTTP |
 | GitHub Pages workflow metadata | Completed | Latest known run 46468507863 completed successfully |
 | Public Pages URL reachability | Not verified | User previously reported 404; action success is not proof of reachability |
 | Security penetration test | Not run | Requires a dedicated test environment and scope |
@@ -320,3 +320,18 @@ This means the current prototype can report a transaction as saved even when the
 
 Required fix: make success contingent on confirmed persistence, preserve the draft on failure, roll back in-memory state when local persistence fails, and test storage exceptions through an injectable storage adapter. Do not confuse this prototype fix with the later server/database persistence architecture.
 
+
+
+### 10.6 Automated verification evidence
+
+A GitHub Actions quality run completed successfully:
+
+- **Run:** https://github.com/Imhamza86/lekha/actions/runs/46658331541
+- **Commit tested:** `f799c197984d90c7bf911a0c0adad460267536ea`
+- **Node setup:** passed (Node 22)
+- **JavaScript syntax checks:** passed (`server.js`, `parser.js`, extracted inline application script)
+- **Parser unit tests:** passed (10/10)
+- **Docker image build:** passed
+- **Container HTTP smoke test:** passed
+
+The audit document was subsequently amended with documentation-only changes; the application source used in the successful run was unchanged. This verifies a basic CI/build/smoke-test baseline. It does not verify browser interactions, speech recognition, accessibility, security, production hosting or real merchant usability.
