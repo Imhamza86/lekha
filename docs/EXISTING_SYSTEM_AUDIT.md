@@ -249,7 +249,7 @@ The audit milestone is complete when:
 
 ## 10. Second-pass verification addendum (2026-12-01)
 
-This addendum records a second inspection against the repository files and GitHub metadata. It supersedes any ambiguous wording in the preliminary sections above.
+This addendum records a second inspection against the repository files and GitHub metadata. It supersedes any ambiguous wording in the preliminary sections above. The data-key statement was corrected after rechecking the inline application constants: the current key is `lekha_v3_data`, not `lekha_data_v3`.
 
 ### 10.1 Exact source facts confirmed
 
