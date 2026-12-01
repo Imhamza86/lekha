@@ -48,6 +48,28 @@ END
 $$;
 ROLLBACK;
 
+-- Verify the second tenant is isolated in the opposite direction too.
+BEGIN;
+SELECT set_config('app.user_id', '20000000-0000-4000-8000-000000000002', true);
+DO $
+DECLARE visible_businesses INTEGER;
+DECLARE visible_customers INTEGER;
+BEGIN
+  SELECT count(*) INTO visible_businesses FROM app.businesses;
+  IF visible_businesses <> 1 THEN
+    RAISE EXCEPTION 'FAIL: user B should see one business; saw %', visible_businesses;
+  END IF;
+  SELECT count(*) INTO visible_customers FROM app.customers;
+  IF visible_customers <> 1 THEN
+    RAISE EXCEPTION 'FAIL: user B should see one customer; saw %', visible_customers;
+  END IF;
+  IF EXISTS (SELECT 1 FROM app.customers WHERE id = 'a1000000-0000-4000-8000-000000000001') THEN
+    RAISE EXCEPTION 'FAIL: user B can read user A customer';
+  END IF;
+END
+$;
+ROLLBACK;
+
 BEGIN;
 SELECT set_config('app.user_id', '', true);
 DO $$
