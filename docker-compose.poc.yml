@@ -1,0 +1,24 @@
+# Local-only database proof of concept. Do not expose this port publicly.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: lekha-poc-db
+    environment:
+      POSTGRES_DB: lekha_poc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - lekha_poc_data:/var/lib/postgresql/data
+      - ./poc/database/001_tenant_isolation.sql:/docker-entrypoint-initdb.d/001_tenant_isolation.sql:ro
+      - ./poc/database/002_seed_local.sql:/docker-entrypoint-initdb.d/002_seed_local.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lekha_poc"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  lekha_poc_data:

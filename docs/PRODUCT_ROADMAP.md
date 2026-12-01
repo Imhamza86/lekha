@@ -156,18 +156,74 @@ Exit criteria:
 - Privacy and security documentation current.
 - Rollback path available.
 
-### M7 — Post-MVP expansion
-Potential directions, to be prioritised using user evidence:
+### M7 — Web product hardening and installability
+**Goal:** Make the web product the dependable reference implementation before expanding clients.
+
+Work:
+- Complete the responsive web application.
+- Add installable PWA capabilities only where browser support and product value justify them.
+- Verify keyboard, screen-reader, mobile browser and desktop browser behaviour.
+- Establish stable, versioned API contracts and shared domain validation.
+- Verify session handling, tenant isolation, migration, backup and restore.
+- Measure real-device performance, especially on entry-level Android phones.
+
+Exit criteria:
+- Core workflows pass web end-to-end tests on mobile and desktop.
+- API contracts are documented and versioning strategy is defined.
+- Offline behaviour is explicit; no silent conflict-prone writes.
+- The web release meets the pilot-readiness gate.
+
+### M8 — Android application
+**Goal:** Deliver the next client on Android using the same accounts, business data and backend rules.
+
+Work:
+- Select native Android or a cross-platform framework using a documented ADR.
+- Reuse backend APIs, domain contracts, validation rules and design tokens.
+- Design Android-specific navigation, microphone permissions, audio capture and notifications.
+- Add deliberate offline capture/sync only after conflict and duplicate-write behaviour is specified.
+- Test on low-memory and lower-end devices as well as current Android versions.
+
+Exit criteria:
+- Android users can complete the same critical bookkeeping workflows.
+- Server-side permissions and financial rules are identical to web.
+- Voice permissions, failures and typed fallback are tested.
+- Synchronisation and retry behaviour cannot silently duplicate transactions.
+
+### M9 — Windows desktop application
+**Goal:** Provide a polished Windows experience without creating a separate backend or business-rule implementation.
+
+Work:
+- Evaluate a desktop shell (for example, Tauri or another suitable option) against an installable web app.
+- Reuse the web UI where appropriate, while respecting desktop window, keyboard, file and update conventions.
+- Define secure local storage and update/signing processes.
+- Verify installer, upgrade, rollback and data-handling behaviour.
+
+Exit criteria:
+- Windows release uses the same server-side identity, authorisation and data contracts.
+- Desktop packaging and updates are reproducible and tested.
+
+### M10 — macOS desktop application
+**Goal:** Extend the verified desktop experience to macOS.
+
+Work:
+- Reuse the shared desktop foundation where practical.
+- Adapt menus, shortcuts, window behaviour, permissions and packaging to macOS conventions.
+- Verify signing/notarisation requirements and update delivery before release.
+
+Exit criteria:
+- macOS release passes platform-specific packaging, security and workflow checks.
+- Windows/macOS differences are documented and maintained deliberately.
+
+### Parallel product expansion (evidence-led)
+Potential directions, prioritised using merchant evidence:
 - Supplier records and purchase workflows.
 - Inventory basics.
 - Staff accounts and roles.
 - Reminders and customer statements.
 - Advanced reports.
-- Offline capture and synchronisation.
-- Android application.
 - Additional languages and integrations.
 
-These are candidate directions, not commitments.
+Platform sequencing does not automatically make these features commitments.
 
 ## 4. Priority framework
 
@@ -222,12 +278,12 @@ A feature is complete when:
 
 ## 7. Immediate next actions
 
-1. Finish M0 verification tasks.
-2. Review and approve the PRD.
-3. Decide the first pilot user segment.
-4. Produce user journeys and screen inventory.
-5. Create the first design system baseline.
-6. Compare technical stack options using documented decision criteria.
+1. Complete the architecture proof of concept for database isolation.
+2. Select and verify the server-side authentication/session approach.
+3. Prove the authenticated API path with two synthetic businesses.
+4. Verify migration, backup and restore locally.
+5. Start the web application foundation only after the security boundary passes.
+6. Keep Android, Windows and macOS client decisions behind their own evidence-based ADRs.
 
 ---
 

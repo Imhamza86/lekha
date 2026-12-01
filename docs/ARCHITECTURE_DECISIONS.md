@@ -15,7 +15,9 @@ Material technical decisions should be recorded as individual Architecture Decis
 
 ## 2. Confirmed product-level constraints
 
-- The first platform is a responsive web application.
+- Delivery order is web → Android → Windows → macOS.
+- The first complete product is a responsive web application.
+- All clients share one authoritative backend, identity system, API contracts and business rules.
 - The product should work well on mobile and desktop.
 - The current prototype will be evolved, not discarded without review.
 - Product quality and reliability take priority over speed or feature count.
@@ -170,7 +172,13 @@ Each future ADR should use:
 - **Validation:** What test or evidence will confirm the decision?
 - **Review trigger:** What would make us revisit it?
 
-## 10. Proposed ADRs and supporting evaluation\n\n- [Technology Stack Evaluation](TECH_STACK_EVALUATION.md) compares the leading framework, database, hosting and provider options, including current public pricing caveats.\n- [ADR-0001 — Modular Monolith and Web-First Platform](adr/0001-modular-monolith-and-platform.md) records the proposed direction. It remains proposed until the proof-of-architecture and budget gates pass.\n\n## 11. Current architecture status
+## 10. Proposed ADRs and supporting evaluation
+
+- [Technology Stack Evaluation](TECH_STACK_EVALUATION.md) compares the leading framework, database, hosting and provider options, including current public pricing caveats.
+- [ADR-0001 — Modular Monolith and Web-First Platform](adr/0001-modular-monolith-and-platform.md) records the proposed direction. It remains proposed until the proof-of-architecture and budget gates pass.
+- [ADR-0002 — Multi-Platform Client Delivery Strategy](adr/0002-multi-platform-client-strategy.md) records the proposed web → Android → Windows → macOS sequence and shared-backend boundary.
+
+## 11. Current architecture status
 
 The current prototype remains a browser-local single-page application served as static files by a small Node HTTP server. It does not implement the target architecture above.
 
