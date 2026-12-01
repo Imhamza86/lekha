@@ -316,7 +316,7 @@ A further source trace found a user-visible correctness defect in the current pr
 
 This means the current prototype can report a transaction as saved even when the browser did not persist it. This is a P1 correctness issue for the prototype and a hard blocker for any real-money production use.
 
-**Tracked:** https://github.com/Imhamza86/lekha/issues/1
+**Tracked:** https://github.com/Imhamza86/lekha/issues/1\n\nThe separate parser implementation is tracked in https://github.com/Imhamza86/lekha/issues/3. The production static-server and tenant-isolation blockers are tracked in https://github.com/Imhamza86/lekha/issues/4.
 
 Required fix: make success contingent on confirmed persistence, preserve the draft on failure, roll back in-memory state when local persistence fails, and test storage exceptions through an injectable storage adapter. Do not confuse this prototype fix with the later server/database persistence architecture.
 
@@ -335,3 +335,17 @@ A GitHub Actions quality run completed successfully:
 - **Container HTTP smoke test:** passed
 
 The audit document was subsequently amended with documentation-only changes; the application source used in the successful run was unchanged. This verifies a basic CI/build/smoke-test baseline. It does not verify browser interactions, speech recognition, accessibility, security, production hosting or real merchant usability.
+
+
+### 10.7 Pull-request CI confirmation
+
+The quality workflow was also executed for the draft product-foundation pull request:
+
+- **PR check run:** https://github.com/Imhamza86/lekha/actions/runs/46658782530
+- **Result:** success
+- JavaScript syntax: passed
+- Parser tests: passed (10/10)
+- Docker build: passed
+- Container HTTP smoke test: passed
+
+This run validates the workflow as attached to the proposed PR. It does not close the open source-level defects tracked above.
