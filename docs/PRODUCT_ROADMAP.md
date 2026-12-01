@@ -233,3 +233,8 @@ A feature is complete when:
 
 **Roadmap owner:** Lekha project  
 **Review cadence:** At each milestone boundary and whenever validated user feedback changes priorities.
+
+
+## Operating constraint for all phases
+
+The approved initial operating budget is **₹0/month**. All early milestones must be achievable using local development, open-source tooling and suitable free tiers. Paid infrastructure is not a prerequisite. Real-merchant onboarding is gated on security, backup, recovery and privacy readiness; free-tier limitations must be evaluated against those requirements. No paid upgrade without explicit approval.
