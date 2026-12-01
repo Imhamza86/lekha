@@ -14,7 +14,7 @@ on:
       - "poc/database/**"
       - "docker-compose.poc.yml"
   pull_request:
-    branches: ["main"]
+    branches: ["main", "product-foundation"]
     paths:
       - "index.html"
       - "parser.js"
@@ -23,6 +23,8 @@ on:
       - "Dockerfile"
       - "docker-compose.yml"
       - ".github/workflows/quality.yml"
+      - "poc/database/**"
+      - "docker-compose.poc.yml"
   workflow_dispatch:
 
 permissions:
@@ -70,7 +72,7 @@ jobs:
           echo "Container HTTP smoke test: OK"
 
       - name: Start disposable PostgreSQL proof of concept
-        if: github.ref == 'refs/heads/architecture-poc' || github.event_name == 'pull_request'
+        if: github.ref == 'refs/heads/architecture-poc' || (github.event_name == 'pull_request' && github.base_ref == 'product-foundation')
         env:
           POSTGRES_PASSWORD: local-ci-only-password
         run: docker compose -f docker-compose.poc.yml up -d --wait
