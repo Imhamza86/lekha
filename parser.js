@@ -17,7 +17,7 @@ function parseAmount(input){
  if(!Number.isFinite(amount)||amount>Number.MAX_SAFE_INTEGER)return null;
  // An additional scale word without a parsed number is not silently ignored.
  const remainder=s.slice(m.index+m[0].length);
- if(/\b(?:k|thousand|lakh|lac)\b|लाख|हज़ार|हजार/i.test(remainder))return null;
+ if(/\b(?:k|thousand|lakh|lac|cr|crore|crores)\b|लाख|हज़ार|हजार|करोड़|करोड़/i.test(remainder))return null;
  return Math.round(amount*100)/100;
 }
 const INTENTS=[
