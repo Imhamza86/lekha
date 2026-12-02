@@ -1,56 +1,13 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { parseAmount, parseEntry, detectType } = require("../parser.js");
-
-test("parses plain rupee amounts", () => {
-  assert.equal(parseAmount("₹1,250 sale"), 1250);
-  assert.equal(parseAmount("300 rupees"), 300);
-  assert.equal(parseAmount("75.50 रुपये"), 75.5);
-});
-
-test("supports thousand and lakh shorthand", () => {
-  assert.equal(parseAmount("2k sale"), 2000);
-  assert.equal(parseAmount("1.5 lakh sale"), 150000);
-});
-
-test("rejects missing and non-positive amounts", () => {
-  assert.equal(parseAmount("no amount here"), null);
-  assert.equal(parseAmount("0 rupees"), null);
-});
-
-test("recognizes common Hindi sale phrase", () => {
-  assert.deepEqual(parseEntry("आज 500 रुपये की बिक्री हुई"), {
-    type: "sale",
-    amount: 500,
-    note: "Cash sale"
-  });
-});
-
-test("recognizes Hindi expense phrase", () => {
-  const result = parseEntry("आज 200 रुपये खर्च हुए");
-  assert.equal(result.type, "expense");
-  assert.equal(result.amount, 200);
-});
-
-test("recognizes Hinglish customer credit", () => {
-  const result = parseEntry("Ramesh ko 300 rupaye udhaar diye");
-  assert.equal(result.type, "credit");
-  assert.equal(result.amount, 300);
-  assert.match(result.note, /Ramesh/);
-});
-
-test("recognizes repayment before generic credit", () => {
-  assert.equal(detectType("Ramesh ne udhaar wapas diya"), "payment");
-});
-
-test("refuses unclear transaction intent", () => {
-  assert.match(parseEntry("500 rupees").error, /sale, expense/);
-});
-
-test("refuses unclear amount", () => {
-  assert.match(parseEntry("aaj sale hui").error, /clear amount/);
-});
-
-test("handles empty input safely", () => {
-  assert.match(parseEntry("").error, /transaction first/);
-});
+const test=require("node:test");const assert=require("node:assert/strict");const {parseAmount,parseEntry,detectType}=require("../parser.js");
+test("preserves plain amounts exactly",()=>{assert.equal(parseAmount("2500"),2500);assert.equal(parseAmount("₹2,500 sale"),2500);assert.equal(parseAmount("2500 rupees"),2500);assert.equal(parseAmount("75.50 रुपये"),75.5);});
+test("applies explicit Indian scale words only",()=>{assert.equal(parseAmount("2k"),2000);assert.equal(parseAmount("1.5 lakh"),150000);assert.equal(parseAmount("25 lakh"),2500000);assert.equal(parseAmount("25 thousand"),25000);});
+test("rejects multiple independent numbers rather than guessing",()=>{assert.equal(parseAmount("2500 sale 2 items"),null);assert.equal(parseAmount("25 lakh 2500"),null);assert.equal(parseAmount("500-700 sale"),null);});
+test("supports Devanagari digits",()=>{assert.equal(parseAmount("₹२५००"),2500);assert.equal(parseAmount("२५ हजार"),25000);});
+test("rejects zero, missing, malformed and unsupported scale",()=>{for(const x of ["","zero","0 rupees","2500 lakh 3","sale 2.5 cr"])assert.equal(parseAmount(x),null);});
+test("recognizes Hindi sale",()=>{assert.equal(parseEntry("आज 500 रुपये की बिक्री हुई").type,"sale");});
+test("recognizes Marathi expense",()=>{const r=parseEntry("आज २०० रुपये खर्च झाले");assert.equal(r.type,"expense");assert.equal(r.amount,200);});
+test("recognizes Hinglish credit and customer",()=>{const r=parseEntry("Ramesh ko 300 rupaye udhaar diye",[{id:"r1",name:"Ramesh"}]);assert.equal(r.type,"credit");assert.equal(r.amount,300);assert.equal(r.customerId,"r1");});
+test("recognizes repayment before credit",()=>{assert.equal(detectType("Ramesh ne udhaar wapas diya"),"payment");});
+test("requires unambiguous intent",()=>{assert.match(parseEntry("500 rupees").error,/transaction type/);});
+test("requires unambiguous amount",()=>{assert.match(parseEntry("2500 sale 2 items").error,/unclear amount/);});
+test("rejects empty input",()=>{assert.match(parseEntry("").error,/transaction first/);});
