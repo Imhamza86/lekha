@@ -128,3 +128,11 @@ For security-sensitive reports, contact the repository owner privately rather th
 ## License
 
 No open-source license is currently declared. Unless and until a license is added, standard copyright applies and reuse is not automatically granted.
+
+
+## Colour theme previews
+
+- [Moss & parchment](https://raw.githack.com/Imhamza86/lekha/lekha-experience-redesign/preview.html) — softened green identity with a muted sage light mode.
+- [Slate & saffron](https://raw.githack.com/Imhamza86/lekha/lekha-experience-redesign/preview-slate-saffron.html) — blue-grey surfaces with restrained warm accents.
+
+Both are palette studies using the existing prototype layout, data model and interactions. They are previews for comparison, not separate application implementations.
