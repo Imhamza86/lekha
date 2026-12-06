@@ -133,10 +133,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-vis
 /* Lekha theme contract — explicit light and dark surfaces for every screen. */
 :root{
  color-scheme:light;
- --lk-page:#f2f0e8;--lk-surface:#fffdf7;--lk-raised:#f8f7f0;--lk-soft:#edf0e6;
- --lk-text:#17251e;--lk-muted:#778178;--lk-subtle:#92998f;--lk-border:#dfdfd3;--lk-border-soft:#e8e7dd;
- --lk-nav:#eeece4;--lk-nav-text:#68736a;--lk-table-head:#f3f2eb;--lk-field:#fffdf7;
- --lk-mobile:rgba(255,253,247,.96);--lk-tag:#e8eee2;--lk-tag-text:#3b684a;--lk-close:#f0efe8;
+ --lk-page:#e8eae1;--lk-surface:#f5f6ef;--lk-raised:#eff1e8;--lk-soft:#e2e8dd;
+ --lk-text:#1b2c22;--lk-muted:#59695d;--lk-subtle:#718075;--lk-border:#d1d9cc;--lk-border-soft:#dce2d6;
+ --lk-nav:#e1e5da;--lk-nav-text:#536458;--lk-table-head:#e9ede4;--lk-field:#f7f8f1;
+ --lk-mobile:rgba(245,246,239,.97);--lk-tag:#dce8d9;--lk-tag-text:#285b3c;--lk-close:#e6eae0;
 }
 :root[data-theme="dark"]{
  color-scheme:dark;
@@ -207,6 +207,17 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-vis
 :root[data-theme="light"] .daily-desk p,:root[data-theme="light"] .cash-close-copy,:root[data-theme="light"] .cash-disclaimer{color:var(--lk-muted)!important}
 :root[data-theme="light"] .toast{background:#203f30!important;color:#fff!important}
 :root[data-theme="light"] .mark{background:#fff8e8!important;border-color:#e9dfc9!important}
+
+/* Correct legacy dark-only text colours that leaked into light mode. */
+:root[data-theme="light"] .customerhead b{color:var(--lk-text)!important;font-weight:750!important}
+:root[data-theme="light"] .customerhead small{color:#59695d!important}
+:root[data-theme="light"] .customerfoot{color:#59695d!important}
+:root[data-theme="light"] .customer{background:var(--lk-surface)!important;border-color:#d5ddcf!important;box-shadow:0 3px 14px rgba(31,55,39,.045)!important}
+:root[data-theme="light"] .pagehead h1,:root[data-theme="light"] .cardhead h2,:root[data-theme="light"] .statvalue,:root[data-theme="light"] .balance{color:var(--lk-text)!important}
+:root[data-theme="light"] .sidebar{box-shadow:inset -1px 0 0 rgba(31,55,39,.035)!important}
+:root[data-theme="light"] .page{color:var(--lk-text)!important}
+:root[data-theme="light"] .stat,:root[data-theme="light"] .card,:root[data-theme="light"] .setting{box-shadow:0 3px 16px rgba(31,55,39,.035)!important}
+:root[data-theme="light"] .table td div{color:var(--lk-muted)!important}
 </style></head><body>
 <aside class="sidebar"><div class="brand"><div class="mark"><svg viewBox="0 0 64 64" role="img" aria-label="Lekha logo" xmlns="http://www.w3.org/2000/svg"><path d="M8 18c9-4 17-2 24 5 7-7 15-9 24-5v29c-9-3-17-1-24 5-7-6-15-8-24-5V18Z" fill="#0B3D2E"/><path d="M32 23c-5-7-11-10-18-11 5 0 11 2 18 8" fill="#2E7D5B"/><path d="M32 20c5-7 11-10 18-11-5 0-11 2-18 8" fill="#F57C00"/><path d="M29 29a3 3 0 0 1 6 0v9a3 3 0 0 1-6 0v-9Zm-4 8v2a7 7 0 0 0 14 0v-2m-7 9v5" fill="none" stroke="#FFF8E8" stroke-width="3" stroke-linecap="round"/><path d="M13 52c11 8 28 6 41-8 2-2 4-5 5-8-7 9-18 16-31 17-6 0-11 0-15-1Z" fill="#F57C00"/></svg></div><div><div class="brandname">lekha<span>.</span></div><div class="brandtag">Your business, in your language.</div></div></div><div class="navcap">YOUR WORKSPACE</div><nav class="nav" aria-label="Main navigation">
 <button class="active" data-page="overview"><i data-lucide="layout-dashboard"></i>Overview</button><button data-page="ledger"><i data-lucide="notebook-tabs"></i>Ledger</button><button data-page="customers"><i data-lucide="users"></i>Customers & udhaar</button><button data-page="reports"><i data-lucide="chart-no-axes-combined"></i>Reports</button><button data-page="assistant"><i data-lucide="messages-square"></i>Ask Lekha</button><button data-page="settings"><i data-lucide="sliders-horizontal"></i>Settings & data</button></nav><div class="sidebottom"><div class="localnote"><b><i data-lucide="shield-check"></i> YOUR BOOKS STAY YOURS</b><p>Entries stay in this browser. Export a backup before switching devices.</p></div></div></aside>
