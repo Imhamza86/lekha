@@ -218,6 +218,76 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-vis
 :root[data-theme="light"] .page{color:var(--lk-text)!important}
 :root[data-theme="light"] .stat,:root[data-theme="light"] .card,:root[data-theme="light"] .setting{box-shadow:0 3px 16px rgba(31,55,39,.035)!important}
 :root[data-theme="light"] .table td div{color:var(--lk-muted)!important}
+
+/* LEKHA THEME STUDY — MOSS & PARCHMENT — preview-only colour system. Layout, product logic and sample amounts stay unchanged. */
+:root{
+ --paper:#e8ebe3;--surface:#f2f4ed;--ink:#203128;--muted:#627268;--line:#d3dbd0;
+ --green:#477657;--green2:#dce9dc;--orange:#bd684d;--orange2:#f3e3dc;
+ --gold:#9b793d;--gold2:#f0e9d7;--blue:#587f91;--blue2:#e1ebee;
+ --lk-shadow:0 8px 24px rgba(31,54,39,.055);
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;--paper:#0b1510;--surface:#14221a;--ink:#eaf2e9;--muted:#a2b2a4;--line:#2b3b30;
+ --green:#5e9b70;--green2:#203d2b;--orange:#ed9977;--orange2:#402b24;
+ --gold:#d8b66f;--gold2:#3a3323;--blue:#91b7c8;--blue2:#233943;
+ --lk-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"] body{background:#e8ebe3!important;color:#203128!important}
+:root[data-theme="dark"] body{background:#0b1510!important;color:#eaf2e9!important}
+:root[data-theme="light"] body:before{background-image:linear-gradient(rgba(52,83,60,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(52,83,60,.08) 1px,transparent 1px)!important;opacity:.36}
+:root[data-theme="dark"] body:before{background-image:linear-gradient(rgba(180,220,188,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(180,220,188,.06) 1px,transparent 1px)!important;opacity:.34}
+:root[data-theme="light"] .sidebar{background:#dfe5dc!important;border-color:#d3dbd0!important;box-shadow:8px 0 28px rgba(31,54,39,.055)!important}
+:root[data-theme="dark"] .sidebar{background:#0e1a13!important;border-color:#2b3b30!important}
+:root[data-theme="light"] .workspace{background:#e8ebe3!important}
+:root[data-theme="dark"] .workspace{background:#0b1510!important}
+:root[data-theme="light"] .topbar{background:rgba(242,244,237,.96)!important;border-color:#d3dbd0!important}
+:root[data-theme="dark"] .topbar{background:rgba(14,26,19,.96)!important;border-color:#2b3b30!important}
+:root[data-theme="light"] .brandname,:root[data-theme="light"] .pagehead h1,:root[data-theme="light"] .cardhead h2,:root[data-theme="light"] .customerhead b,:root[data-theme="light"] .activitymain b,:root[data-theme="light"] .setting h3,:root[data-theme="light"] .statvalue,:root[data-theme="light"] .balance,:root[data-theme="light"] .crumb b{color:#203128!important}
+:root[data-theme="dark"] .brandname,:root[data-theme="dark"] .pagehead h1,:root[data-theme="dark"] .cardhead h2,:root[data-theme="dark"] .customerhead b,:root[data-theme="dark"] .activitymain b,:root[data-theme="dark"] .setting h3,:root[data-theme="dark"] .statvalue,:root[data-theme="dark"] .balance,:root[data-theme="dark"] .crumb b{color:#eaf2e9!important}
+:root[data-theme="light"] .brandtag,:root[data-theme="light"] .crumb,:root[data-theme="light"] .pagehead p,:root[data-theme="light"] .cardhead p,:root[data-theme="light"] .stathead,:root[data-theme="light"] .statfoot,:root[data-theme="light"] .customerhead small,:root[data-theme="light"] .customerfoot,:root[data-theme="light"] .activitymain small,:root[data-theme="light"] .setting p,:root[data-theme="light"] .footnote,:root[data-theme="light"] .formgrid label{color:#627268!important}
+:root[data-theme="dark"] .brandtag,:root[data-theme="dark"] .crumb,:root[data-theme="dark"] .pagehead p,:root[data-theme="dark"] .cardhead p,:root[data-theme="dark"] .stathead,:root[data-theme="dark"] .statfoot,:root[data-theme="dark"] .customerhead small,:root[data-theme="dark"] .customerfoot,:root[data-theme="dark"] .activitymain small,:root[data-theme="dark"] .setting p,:root[data-theme="dark"] .footnote,:root[data-theme="dark"] .formgrid label{color:#a2b2a4!important}
+:root[data-theme="light"] .stat,:root[data-theme="light"] .card,:root[data-theme="light"] .customer,:root[data-theme="light"] .setting,:root[data-theme="light"] .quick,:root[data-theme="light"] .command-panel{background:#f2f4ed!important;border-color:#d3dbd0!important;box-shadow:var(--lk-shadow)!important;color:#203128!important}
+:root[data-theme="dark"] .stat,:root[data-theme="dark"] .card,:root[data-theme="dark"] .customer,:root[data-theme="dark"] .setting,:root[data-theme="dark"] .quick,:root[data-theme="dark"] .command-panel{background:#14221a!important;border-color:#2b3b30!important;box-shadow:var(--lk-shadow)!important;color:#eaf2e9!important}
+:root[data-theme="light"] .today,:root[data-theme="light"] .talk,:root[data-theme="light"] .insight,:root[data-theme="light"] .localnote,:root[data-theme="light"] .table th,:root[data-theme="light"] .command-search kbd,:root[data-theme="light"] .command-list kbd{background:#e5ebe2!important;color:#627268!important;border-color:#d3dbd0!important}
+:root[data-theme="dark"] .today,:root[data-theme="dark"] .talk,:root[data-theme="dark"] .insight,:root[data-theme="dark"] .localnote,:root[data-theme="dark"] .table th,:root[data-theme="dark"] .command-search kbd,:root[data-theme="dark"] .command-list kbd{background:#1d3023!important;color:#a2b2a4!important;border-color:#2b3b30!important}
+:root[data-theme="light"] .field{background:#f7f8f3!important;color:#203128!important;border-color:#d3dbd0!important}
+:root[data-theme="dark"] .field{background:#101c15!important;color:#eaf2e9!important;border-color:#2b3b30!important}
+:root[data-theme="light"] .field::placeholder{color:#627268!important}
+:root[data-theme="dark"] .field::placeholder{color:#a2b2a4!important}
+:root[data-theme="light"] .table td{background:#f2f4ed!important;color:#203128!important;border-color:#d3dbd0!important}
+:root[data-theme="dark"] .table td{background:#14221a!important;color:#eaf2e9!important;border-color:#2b3b30!important}
+:root[data-theme="light"] .table td div{color:#627268!important}
+:root[data-theme="dark"] .table td div{color:#a2b2a4!important}
+:root[data-theme="light"] .activity{border-color:#d3dbd0!important}
+:root[data-theme="dark"] .activity{border-color:#2b3b30!important}
+:root[data-theme="light"] .nav button{color:#627268!important}
+:root[data-theme="dark"] .nav button{color:#a2b2a4!important}
+:root[data-theme="light"] .nav button:hover,:root[data-theme="light"] .mobile button.active{background:#dce9dc!important;color:#477657!important}
+:root[data-theme="dark"] .nav button:hover,:root[data-theme="dark"] .mobile button.active{background:#203d2b!important;color:#5e9b70!important}
+:root[data-theme="light"] .nav button.active{background:#477657!important;color:#fff!important}
+:root[data-theme="dark"] .nav button.active{background:#5e9b70!important;color:#fff!important}
+:root[data-theme="light"] .btn,:root[data-theme="light"] .iconbtn,:root[data-theme="light"] .mini{background:#f2f4ed!important;border-color:#d3dbd0!important;color:#203128!important}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .iconbtn,:root[data-theme="dark"] .mini{background:#1d3023!important;border-color:#2b3b30!important;color:#eaf2e9!important}
+:root[data-theme="light"] .btn.primary{background:#477657!important;border-color:#477657!important;color:#fff!important}
+:root[data-theme="dark"] .btn.primary{background:#5e9b70!important;border-color:#5e9b70!important;color:#fff!important}
+:root[data-theme="light"] .btn.soft{background:#dce9dc!important;color:#477657!important}
+:root[data-theme="dark"] .btn.soft{background:#203d2b!important;color:#5e9b70!important}
+:root[data-theme="light"] .customeravatar,:root[data-theme="light"] .qicon,:root[data-theme="light"] .staticon{background:#dce9dc!important;color:#477657!important}
+:root[data-theme="dark"] .customeravatar,:root[data-theme="dark"] .qicon,:root[data-theme="dark"] .staticon{background:#203d2b!important;color:#5e9b70!important}
+:root[data-theme="light"] .mobile{background:rgba(242,244,237,.96)!important;border-color:#d3dbd0!important}
+:root[data-theme="dark"] .mobile{background:rgba(14,26,19,.96)!important;border-color:#2b3b30!important}
+:root[data-theme="light"] .modal{background:#f2f4ed!important;border-color:#d3dbd0!important;color:#203128!important}
+:root[data-theme="dark"] .modal{background:#14221a!important;border-color:#2b3b30!important;color:#eaf2e9!important}
+:root[data-theme="light"] .modalhead p,:root[data-theme="light"] .command-caption,:root[data-theme="light"] .command-foot,:root[data-theme="light"] .command-list small{color:#627268!important}
+:root[data-theme="dark"] .modalhead p,:root[data-theme="dark"] .command-caption,:root[data-theme="dark"] .command-foot,:root[data-theme="dark"] .command-list small{color:#a2b2a4!important}
+:root[data-theme="light"] .cash-close-card,:root[data-theme="light"] .cash-summary,:root[data-theme="light"] .cash-stack{background:#f2f4ed!important;border-color:#d3dbd0!important;color:#203128!important}
+:root[data-theme="dark"] .cash-close-card,:root[data-theme="dark"] .cash-summary,:root[data-theme="dark"] .cash-stack{background:#14221a!important;border-color:#2b3b30!important;color:#eaf2e9!important}
+:root[data-theme="light"] .cash-close-copy p,:root[data-theme="light"] .cash-disclaimer{color:#627268!important}
+:root[data-theme="dark"] .cash-close-copy p,:root[data-theme="dark"] .cash-disclaimer{color:#a2b2a4!important}
+:root[data-theme="light"] .page{color:#203128!important}
+:root[data-theme="dark"] .page{color:#eaf2e9!important}
+
 </style></head><body>
 <aside class="sidebar"><div class="brand"><div class="mark"><svg viewBox="0 0 64 64" role="img" aria-label="Lekha logo" xmlns="http://www.w3.org/2000/svg"><path d="M8 18c9-4 17-2 24 5 7-7 15-9 24-5v29c-9-3-17-1-24 5-7-6-15-8-24-5V18Z" fill="#0B3D2E"/><path d="M32 23c-5-7-11-10-18-11 5 0 11 2 18 8" fill="#2E7D5B"/><path d="M32 20c5-7 11-10 18-11-5 0-11 2-18 8" fill="#F57C00"/><path d="M29 29a3 3 0 0 1 6 0v9a3 3 0 0 1-6 0v-9Zm-4 8v2a7 7 0 0 0 14 0v-2m-7 9v5" fill="none" stroke="#FFF8E8" stroke-width="3" stroke-linecap="round"/><path d="M13 52c11 8 28 6 41-8 2-2 4-5 5-8-7 9-18 16-31 17-6 0-11 0-15-1Z" fill="#F57C00"/></svg></div><div><div class="brandname">lekha<span>.</span></div><div class="brandtag">Your business, in your language.</div></div></div><div class="navcap">YOUR WORKSPACE</div><nav class="nav" aria-label="Main navigation">
 <button class="active" data-page="overview"><i data-lucide="layout-dashboard"></i>Overview</button><button data-page="ledger"><i data-lucide="notebook-tabs"></i>Ledger</button><button data-page="customers"><i data-lucide="users"></i>Customers & udhaar</button><button data-page="reports"><i data-lucide="chart-no-axes-combined"></i>Reports</button><button data-page="assistant"><i data-lucide="messages-square"></i>Ask Lekha</button><button data-page="settings"><i data-lucide="sliders-horizontal"></i>Settings & data</button></nav><div class="sidebottom"><div class="localnote"><b><i data-lucide="shield-check"></i> YOUR BOOKS STAY YOURS</b><p>Entries stay in this browser. Export a backup before switching devices.</p></div></div></aside>
